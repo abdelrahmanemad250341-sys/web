@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101d2b">
+  <title>إدارة المتجر | NŪR OPTICS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <header class="admin-topbar">
+      <a class="admin-brand" href="index.html"><span class="brand-mark"><span></span><span></span></span><span><b>NŪR OPTICS</b><small>لوحة إدارة المتجر</small></span></a>
+      <a class="back-store" href="index.html">← عرض المتجر</a>
+    </header>
+
+    <main class="admin-main">
+      <section class="login-card" id="loginPanel">
+        <div class="login-symbol">◈</div><span class="eyebrow">منطقة خاصة بالمالك</span>
+        <h1>تسجيل دخول المسؤول</h1><p class="muted">هذه الصفحة مخصصة لصاحب المتجر فقط. لا يوجد إنشاء حساب من هذه الصفحة.</p>
+        <div class="setup-warning" id="setupWarning" hidden></div>
+        <form id="loginForm">
+          <label>البريد الإلكتروني<input id="loginEmail" type="email" autocomplete="username" required placeholder="owner@example.com"></label>
+          <label>كلمة المرور<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="أدخل كلمة المرور"></label>
+          <button class="primary-btn" id="loginButton" type="submit">دخول لوحة التحكم</button>
+          <button class="link-btn" id="forgotPassword" type="button">نسيت كلمة المرور؟</button>
+          <p class="form-message" id="loginMessage" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="dashboard" id="dashboardPanel" hidden>
+        <div class="dashboard-heading"><div><span class="eyebrow">إدارة الكتالوج</span><h1>أهلاً بك في لوحة التحكم</h1><p class="muted">أضف المنتجات وعدّل الصور والأسعار، وسيظهر التحديث للزبائن تلقائيًا.</p></div><button class="outline-btn" id="logoutButton">تسجيل الخروج</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>كل المنتجات</span><strong id="totalProducts">0</strong></article>
+          <article class="stat-card"><span>منتجات ظاهرة للزبائن</span><strong id="activeProducts">0</strong></article>
+          <article class="stat-card"><span>منتجات مخفية</span><strong id="hiddenProducts">0</strong></article>
+        </div>
+        <section class="products-panel">
+          <div class="panel-heading"><div><h2>منتجات المتجر</h2><p class="muted">التعديلات تُحفظ مباشرة في قاعدة البيانات.</p></div><button class="primary-btn add-product-btn" id="newProductButton">＋ إضافة منتج</button></div>
+          <div class="list-tools"><input id="adminSearch" type="search" placeholder="ابحث بالاسم أو الموديل أو البراند"><span id="productsStatus" class="status-text"></span></div>
+          <div class="table-wrap"><table><thead><tr><th>المنتج</th><th>التصنيف</th><th>السعر</th><th>الكمية</th><th>الظهور</th><th>إجراءات</th></tr></thead><tbody id="productsTable"></tbody></table></div>
+          <div class="empty-products" id="emptyProducts" hidden>لا توجد منتجات مطابقة لبحثك.</div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="productModal" hidden>
+    <section class="product-form-card" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+      <div class="form-heading"><div><span class="eyebrow">بيانات الكتالوج</span><h2 id="formTitle">إضافة منتج جديد</h2></div><button class="x-btn" id="closeProductModal" type="button" aria-label="إغلاق">×</button></div>
+      <form id="productForm">
+        <input id="productId" type="hidden">
+        <div class="form-grid">
+          <label>اسم المنتج بالعربية<input id="productArabic" required maxlength="150" placeholder="مثال: إطار طبي أسود"></label>
+          <label>اسم المنتج / الموديل<input id="productName" maxlength="180" placeholder="Model name"></label>
+          <label>العلامة التجارية<input id="productBrand" required maxlength="80" placeholder="Brand"></label>
+          <label>كود الموديل<input id="productCode" required maxlength="80" placeholder="SKU / Model"></label>
+          <label>نوع النظارة<select id="productCategory"><option value="optical">نظارة طبية</option><option value="sun">نظارة شمس</option></select></label>
+          <label>الفئة<select id="productGender"><option value="unisex">للجميع</option><option value="men">رجالي</option><option value="women">حريمي</option></select></label>
+          <label>سعر البيع بالجنيه<input id="productPrice" type="number" min="0" step="0.01" required></label>
+          <label>السعر قبل الخصم (اختياري)<input id="productOldPrice" type="number" min="0" step="0.01"></label>
+          <label>الكمية المتاحة (اختياري)<input id="productStock" type="number" min="0" step="1" placeholder="اتركها فارغة إذا غير محددة"></label>
+          <label>ترتيب العرض<input id="productOrder" type="number" step="1" value="100"></label>
+          <label class="wide-field">شارة المنتج<input id="productTag" maxlength="60" placeholder="وصل حديثًا / الأكثر مبيعًا"></label>
+          <label class="wide-field">وصف مختصر<textarea id="productDescription" rows="2" maxlength="500"></textarea></label>
+          <label class="wide-field">المواصفات والتفاصيل<textarea id="productSpecs" rows="3" maxlength="1200" placeholder="المقاس، الخامة، اللون... "></textarea></label>
+          <label class="wide-field">رابط صورة المنتج<input id="productImageUrl" type="url" placeholder="https://..."></label>
+          <label class="wide-field file-field">أو ارفع صورة من جهازك<input id="productImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif"><small>يفضل صورة مربعة، والحد الأقصى 5 ميجابايت.</small></label>
+          <div class="image-preview wide-field" id="imagePreview"><span>معاينة صورة المنتج</span></div>
+          <label class="wide-field">رابط المصدر (اختياري)<input id="productSource" type="url" placeholder="https://... "></label>
+          <label class="wide-field">اسم المصدر (اختياري)<input id="productSourceName" maxlength="100"></label>
+          <label class="check-label wide-field"><input id="productActive" type="checkbox" checked> إظهار المنتج للزبائن في المتجر</label>
+        </div>
+        <div class="form-actions"><button class="outline-btn" id="cancelProduct" type="button">إلغاء</button><button class="primary-btn" id="saveProductButton" type="submit">حفظ المنتج</button></div>
+        <p class="form-message" id="productMessage" role="alert"></p>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="adminToast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script><script src="admin.js"></script>
+</body>
+</html>
